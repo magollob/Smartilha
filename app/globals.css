@@ -1,0 +1,712 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 24 100% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 24 100% 50%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 210 40% 98%;
+    --card: 0 0% 0%;
+    --card-foreground: 210 40% 98%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 24 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-radial {
+    background: radial-gradient(var(--tw-gradient-stops));
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Professional animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Enhanced glassmorphism */
+.backdrop-blur-md {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Professional text shadows */
+h1,
+h2,
+h3 {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow,
+    transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Professional button effects */
+.btn-professional {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-professional::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.btn-professional:hover::before {
+  left: 100%;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #ff7a00, #ff9a15, #ffba44);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Professional scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 122, 0, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 122, 0, 0.5);
+}
+
+/* Proteção anti-cópia */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Desabilitar arrastar imagens */
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+/* Animação fade-in para botão de presente */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Animação de escala para popup */
+@keyframes popupScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-popup-scale {
+  animation: popupScale 0.3s ease-out forwards;
+}
+
+/* Animação de fechamento do popup - volta para o botão de presente */
+@keyframes popupClose {
+  from {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.1) translate(-50vw, 50vh);
+  }
+}
+
+.animate-popup-close {
+  animation: popupClose 0.4s ease-in forwards;
+}
+
+/* Animação de confetti */
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: confettiFall 3s linear forwards;
+}
+
+.confetti-piece:nth-child(odd) {
+  border-radius: 50%;
+}
+
+.confetti-piece:nth-child(even) {
+  border-radius: 2px;
+}
+
+/* Carrossel infinito de brindes */
+@keyframes scrollCarousel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-carousel {
+  animation: scrollCarousel 25s linear infinite;
+}
+
+.animate-carousel:hover {
+  animation-play-state: paused;
+}
+
+/* Animação de marquee para faixa de entrega */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Esconder scrollbar mantendo funcionalidade */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== LIQUID GLASS SYSTEM (Otimizado) ===== */
+
+/* Base glass - vidro escuro semi-transparente com blur moderado */
+.liquid-glass {
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Glass enhanced - versão mais intensa, usar somente em 1 destaque principal */
+.liquid-glass-enhanced {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(255, 122, 0, 0.15);
+  box-shadow: 
+    0 16px 48px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 122, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Header glass - para navbar/header fixo */
+.liquid-glass-header {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Glass border - card com borda fina e efeito glass */
+.glass-border {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Glass border enhanced - card premium, usar em no máximo 1 */
+.glass-border-enhanced {
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 122, 0, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 122, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Glass border subtle - versão mais leve para cards comuns */
+.glass-border-subtle {
+  background: rgba(25, 25, 25, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover sutil para glass elements */
+.glass-border:hover,
+.glass-border-subtle:hover {
+  border-color: rgba(255, 122, 0, 0.25);
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 122, 0, 0.1);
+}
+
+.glass-border-enhanced:hover {
+  border-color: rgba(255, 122, 0, 0.35);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 122, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ===== ANNOUNCEMENT BAR CAROUSEL ===== */
+@keyframes announcement-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.announcement-carousel {
+  display: flex;
+  animation: announcement-scroll 20s linear infinite;
+}
+
+.announcement-carousel:hover {
+  animation-play-state: paused;
+}
+
+/* ===== MOBILE MENU ANIMATION ===== */
+@keyframes menu-slide-in {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes menu-slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+.menu-open {
+  animation: menu-slide-in 0.3s ease-out forwards;
+}
+
+.menu-closing {
+  animation: menu-slide-out 0.25s ease-in forwards;
+}
+
+/* ===== HERO 3D PREMIUM ===== */
+
+/* Contexto de perspectiva para profundidade 3D */
+.hero-3d-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 35%;
+}
+
+/* Palco que recebe o tilt interativo (atualizado via JS) */
+.hero-3d-stage {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Flutuação suave e contínua do banner principal */
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateZ(0) translateY(0px);
+  }
+  50% {
+    transform: translateZ(0) translateY(-10px);
+  }
+}
+
+.hero-float {
+  animation: heroFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Sombra realista projetada sob o banner */
+.hero-banner-shadow {
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.85),
+    0 10px 28px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Brilho ambiente laranja por trás do banner */
+@keyframes heroGlowPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.hero-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 122, 0, 0.45) 0%,
+    rgba(255, 122, 0, 0.18) 38%,
+    rgba(255, 122, 0, 0) 70%
+  );
+  filter: blur(34px);
+  animation: heroGlowPulse 6s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Reflexo de luz suave deslizando sobre o banner */
+@keyframes heroSheen {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+.hero-sheen {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 45%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.14) 55%,
+    transparent 100%
+  );
+  animation: heroSheen 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Chips comerciais flutuantes (camada frontal) */
+@keyframes heroChipFloatA {
+  0%,
+  100% {
+    transform: translateY(0) translateZ(60px);
+  }
+  50% {
+    transform: translateY(-9px) translateZ(60px);
+  }
+}
+
+@keyframes heroChipFloatB {
+  0%,
+  100% {
+    transform: translateY(0) translateZ(80px);
+  }
+  50% {
+    transform: translateY(9px) translateZ(80px);
+  }
+}
+
+.hero-chip-a {
+  animation: heroChipFloatA 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-chip-b {
+  animation: heroChipFloatB 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Respeitar preferências de redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  .hero-float,
+  .hero-glow,
+  .hero-sheen,
+  .hero-chip-a,
+  .hero-chip-b {
+    animation: none !important;
+  }
+  .hero-3d-stage {
+    transform: none !important;
+  }
+}
+
+/* ===== CAMADA DECORATIVA DE FUNDO ===== */
+
+/* Grade técnica sutil */
+.bg-grid-glow {
+  background-image:
+    linear-gradient(rgba(255, 122, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 122, 0, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%);
+}
+
+/* Brilhos ambientes (orbs) */
+.bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  will-change: transform, opacity;
+}
+
+.bg-orb-1 {
+  top: 8%;
+  left: -10%;
+  width: 38vw;
+  height: 38vw;
+  max-width: 460px;
+  max-height: 460px;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.22) 0%, rgba(255, 122, 0, 0) 70%);
+  animation: orbDrift1 18s ease-in-out infinite;
+}
+
+.bg-orb-2 {
+  top: 42%;
+  right: -12%;
+  width: 42vw;
+  height: 42vw;
+  max-width: 520px;
+  max-height: 520px;
+  background: radial-gradient(circle, rgba(255, 154, 21, 0.18) 0%, rgba(255, 154, 21, 0) 70%);
+  animation: orbDrift2 22s ease-in-out infinite;
+}
+
+.bg-orb-3 {
+  bottom: 4%;
+  left: 30%;
+  width: 34vw;
+  height: 34vw;
+  max-width: 420px;
+  max-height: 420px;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.15) 0%, rgba(255, 122, 0, 0) 70%);
+  animation: orbDrift3 26s ease-in-out infinite;
+}
+
+@keyframes orbDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate(40px, 30px) scale(1.1); opacity: 1; }
+}
+
+@keyframes orbDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50px, -20px) scale(1.12); opacity: 0.9; }
+}
+
+@keyframes orbDrift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate(30px, -40px) scale(1.08); opacity: 0.85; }
+}
+
+/* Vinheta sutil para foco no conteúdo */
+.bg-vignette {
+  background: radial-gradient(ellipse 90% 70% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-orb-1,
+  .bg-orb-2,
+  .bg-orb-3 {
+    animation: none !important;
+  }
+}
+
+/* ===== ENTRADA 3D NA ROLAGEM (REVEAL) ===== */
+
+/* Cena com perspectiva para os itens filhos */
+.reveal-3d-scene {
+  perspective: 1100px;
+  perspective-origin: 50% 0%;
+}
+
+/* Estado inicial: item recuado e inclinado no eixo X */
+.reveal-3d-item {
+  opacity: 0;
+  transform: rotateX(-24deg) translateY(46px) translateZ(-70px);
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+/* Estado visível: item assenta no plano */
+.reveal-3d-scene.is-visible .reveal-3d-item {
+  opacity: 1;
+  transform: rotateX(0deg) translateY(0) translateZ(0);
+}
+
+/* Atrasos escalonados para efeito cascata */
+.reveal-3d-scene.is-visible .rd-1 {
+  transition-delay: 0.05s;
+}
+.reveal-3d-scene.is-visible .rd-2 {
+  transition-delay: 0.15s;
+}
+.reveal-3d-scene.is-visible .rd-3 {
+  transition-delay: 0.25s;
+}
+.reveal-3d-scene.is-visible .rd-4 {
+  transition-delay: 0.35s;
+}
+.reveal-3d-scene.is-visible .rd-5 {
+  transition-delay: 0.45s;
+}
+.reveal-3d-scene.is-visible .rd-6 {
+  transition-delay: 0.55s;
+}
+.reveal-3d-scene.is-visible .rd-7 {
+  transition-delay: 0.65s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-3d-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
